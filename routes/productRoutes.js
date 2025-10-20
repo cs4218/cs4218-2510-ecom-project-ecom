@@ -7,13 +7,15 @@ import {
   getProductController,
   getSingleProductController,
   productCategoryController,
+  productCategoryCountController,
   productCountController,
   productFiltersController,
   productListController,
   productPhotoController,
-  realtedProductController,
+  relatedProductController,
   searchProductController,
   updateProductController,
+  checkInventoryController,
 } from "../controllers/productController.js";
 import { isAdmin, requireSignIn } from "../middlewares/authMiddleware.js";
 import formidable from "express-formidable";
@@ -62,10 +64,13 @@ router.get("/product-list/:page", productListController);
 router.get("/search/:keyword", searchProductController);
 
 //similar product
-router.get("/related-product/:pid/:cid", realtedProductController);
+router.get("/related-product/:pid/:cid", relatedProductController);
 
 //category wise product
 router.get("/product-category/:slug", productCategoryController);
+
+//category wise product count
+router.get("/product-category-count/:slug", productCategoryCountController);
 
 //payments routes
 //token
@@ -73,5 +78,8 @@ router.get("/braintree/token", braintreeTokenController);
 
 //payments
 router.post("/braintree/payment", requireSignIn, brainTreePaymentController);
+
+// check sufficient inventory
+router.post("/check-inventory", checkInventoryController);
 
 export default router;

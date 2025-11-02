@@ -1,0 +1,6 @@
+{
+    "conventionalCommits.scopes": [
+        "unit test",
+        "UI test"
+    ]
+}

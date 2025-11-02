@@ -7,32 +7,29 @@ import JWT from "jsonwebtoken";
 export const registerController = async (req, res) => {
   try {
     const { name, email, password, phone, address, answer } = req.body;
+
+    const missing = [];
+    if (!name) missing.push("Name");
+    if (!email) missing.push("Email");
+    if (!password) missing.push("Password");
+    if (!phone) missing.push("Phone");
+    if (!address) missing.push("Address");
+    if (!answer) missing.push("Answer");
+
     //validations
-    if (!name) {
-      return res.send({ error: "Name is Required" });
-    }
-    if (!email) {
-      return res.send({ message: "Email is Required" });
-    }
-    if (!password) {
-      return res.send({ message: "Password is Required" });
-    }
-    if (!phone) {
-      return res.send({ message: "Phone no is Required" });
-    }
-    if (!address) {
-      return res.send({ message: "Address is Required" });
-    }
-    if (!answer) {
-      return res.send({ message: "Answer is Required" });
+    if (missing.length > 0) {
+      return res.status(400).send({
+        success: false,
+        message: `Missing required fields: ${missing.join(", ")}`,
+      });
     }
     //check user
     const exisitingUser = await userModel.findOne({ email });
     //exisiting user
     if (exisitingUser) {
-      return res.status(200).send({
+      return res.status(400).send({
         success: false,
-        message: "Already Register please login",
+        message: "Already Registered, please login",
       });
     }
     //register user
@@ -53,10 +50,9 @@ export const registerController = async (req, res) => {
       user,
     });
   } catch (error) {
-    console.log(error);
     res.status(500).send({
       success: false,
-      message: "Errro in Registeration",
+      message: "Error in Registeration",
       error,
     });
   }
@@ -67,10 +63,15 @@ export const loginController = async (req, res) => {
   try {
     const { email, password } = req.body;
     //validation
-    if (!email || !password) {
-      return res.status(404).send({
+    const missing = [];
+    if (!email) missing.push("Email");
+    if (!password) missing.push("Password");
+
+    //validations
+    if (missing.length > 0) {
+      return res.status(400).send({
         success: false,
-        message: "Invalid email or password",
+        message: `Missing required fields: ${missing.join(", ")}`,
       });
     }
     //check user
@@ -83,7 +84,7 @@ export const loginController = async (req, res) => {
     }
     const match = await comparePassword(password, user.password);
     if (!match) {
-      return res.status(200).send({
+      return res.status(400).send({
         success: false,
         message: "Invalid Password",
       });
@@ -106,7 +107,6 @@ export const loginController = async (req, res) => {
       token,
     });
   } catch (error) {
-    console.log(error);
     res.status(500).send({
       success: false,
       message: "Error in login",
@@ -120,14 +120,16 @@ export const loginController = async (req, res) => {
 export const forgotPasswordController = async (req, res) => {
   try {
     const { email, answer, newPassword } = req.body;
-    if (!email) {
-      res.status(400).send({ message: "Emai is required" });
-    }
-    if (!answer) {
-      res.status(400).send({ message: "answer is required" });
-    }
-    if (!newPassword) {
-      res.status(400).send({ message: "New Password is required" });
+    const missing = [];
+    if (!email) missing.push("Email");
+    if (!answer) missing.push("Answer");
+    if (!newPassword) missing.push("New Password");
+
+    //validations
+    if (missing.length > 0) {
+      return res.status(400).send({
+        message: `Missing required fields: ${missing.join(", ")}`,
+      });
     }
     //check
     const user = await userModel.findOne({ email, answer });
@@ -145,7 +147,6 @@ export const forgotPasswordController = async (req, res) => {
       message: "Password Reset Successfully",
     });
   } catch (error) {
-    console.log(error);
     res.status(500).send({
       success: false,
       message: "Something went wrong",
@@ -159,20 +160,32 @@ export const testController = (req, res) => {
   try {
     res.send("Protected Routes");
   } catch (error) {
-    console.log(error);
     res.send({ error });
   }
 };
 
-//update prfole
+//update profile
 export const updateProfileController = async (req, res) => {
   try {
     const { name, email, password, address, phone } = req.body;
     const user = await userModel.findById(req.user._id);
-    //password
+
     if (password && password.length < 6) {
-      return res.json({ error: "Passsword is required and 6 character long" });
+      return res
+        .status(400)
+        .send({ message: "Password is required and 6 character long" });
     }
+
+    if (user === null) {
+      return res.status(400).send({ message: "User is not found" });
+    }
+
+    if (!name && !password && !address && !phone) {
+      return res.status(400).send({
+        message: "Change Name, Password, Address or Phone to Update profile",
+      });
+    }
+
     const hashedPassword = password ? await hashPassword(password) : undefined;
     const updatedUser = await userModel.findByIdAndUpdate(
       req.user._id,
@@ -184,16 +197,20 @@ export const updateProfileController = async (req, res) => {
       },
       { new: true }
     );
+
     res.status(200).send({
       success: true,
-      message: "Profile Updated SUccessfully",
-      updatedUser,
+      message: "Profile Updated Successfully",
+      updatedUser: {
+        name: updatedUser.name,
+        phone: updatedUser.phone,
+        address: updatedUser.address,
+      },
     });
   } catch (error) {
-    console.log(error);
     res.status(400).send({
       success: false,
-      message: "Error WHile Update profile",
+      message: "Error While Updating profile",
       error,
     });
   }
@@ -206,16 +223,16 @@ export const getOrdersController = async (req, res) => {
       .find({ buyer: req.user._id })
       .populate("products", "-photo")
       .populate("buyer", "name");
-    res.json(orders);
+    res.status(200).send(orders);
   } catch (error) {
-    console.log(error);
     res.status(500).send({
       success: false,
-      message: "Error WHile Geting Orders",
+      message: "Error While Getting Orders",
       error,
     });
   }
 };
+
 //orders
 export const getAllOrdersController = async (req, res) => {
   try {
@@ -223,13 +240,13 @@ export const getAllOrdersController = async (req, res) => {
       .find({})
       .populate("products", "-photo")
       .populate("buyer", "name")
-      .sort({ createdAt: "-1" });
-    res.json(orders);
+      .sort({ createdAt: -1 });
+    res.status(200).send(orders);
   } catch (error) {
     console.log(error);
     res.status(500).send({
       success: false,
-      message: "Error WHile Geting Orders",
+      message: "Error While Getting All Orders",
       error,
     });
   }
@@ -240,17 +257,45 @@ export const orderStatusController = async (req, res) => {
   try {
     const { orderId } = req.params;
     const { status } = req.body;
+    
+    if (!["Not Processed", "Processing", "Shipped", "Delivered", "Cancel"].includes(status)) {
+      throw new Error("Invalid status value");
+    }
+
+    if (!orderId) {
+      throw new Error("No orderId provided");
+    }
+
     const orders = await orderModel.findByIdAndUpdate(
       orderId,
       { status },
       { new: true }
     );
-    res.json(orders);
+    res.status(200).send(orders);
   } catch (error) {
-    console.log(error);
     res.status(500).send({
       success: false,
-      message: "Error While Updateing Order",
+      message: "Error While Updating Order Status",
+      error
+    });
+  }
+};
+
+export const getAllUsersController = async (req, res) => {
+  try {
+    const users = await userModel
+      .find({}, "-password -answer")
+      .sort({ createdAt: -1 });
+
+    res.status(200).send({
+      success: true,
+      message: "Users fetched successfully",
+      users,
+    });
+  } catch (error) {
+    res.status(500).send({
+      success: false,
+      message: "Error while fetching users",
       error,
     });
   }

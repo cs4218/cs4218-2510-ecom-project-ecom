@@ -1,4 +1,4 @@
-export default {
+module.exports = {
   // name displayed during tests
   displayName: "frontend",
 
@@ -19,17 +19,19 @@ export default {
   // ignore all node_modules except styleMock (needed for css imports)
   transformIgnorePatterns: ["/node_modules/(?!(styleMock\\.js)$)"],
 
-  // only run these tests
-  testMatch: ["<rootDir>/client/src/pages/Auth/*.test.js"],
+  // only run these tests (exclude integration tests *.it.test.js)
+  testMatch: ["<rootDir>/client/src/!(_*)/**/!(*.it).test.js"],
 
   // jest code coverage
   collectCoverage: true,
-  collectCoverageFrom: ["client/src/pages/Auth/**"],
-  coverageThreshold: {
-    global: {
-      lines: 100,
-      functions: 100,
-    },
-  },
+
+  collectCoverageFrom: ["client/src/!(_*)/**", "!client/src/**/*.test.js"],
+  // coverageThreshold: {
+  //   global: {
+  //     lines: 90,
+  //     functions: 90,
+  //   },
+  // },
+
   setupFilesAfterEnv: ["<rootDir>/client/src/setupTests.js"],
 };

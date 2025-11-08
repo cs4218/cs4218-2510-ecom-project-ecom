@@ -1,5 +1,13 @@
 # CS4218 Project - Virtual Vault
 
+This is the URL to the latest Workflow Run
+
+https://github.com/cs4218/cs4218-2510-ecom-project-team018/actions/runs/18224388108/job/51891745709
+
+This is the URL to our Team's CICD YML File
+
+https://github.com/cs4218/cs4218-2510-ecom-project-team018/blob/main/.github/workflows/main.yml
+
 ## 1. Project Introduction
 
 Virtual Vault is a full-stack MERN (MongoDB, Express.js, React.js, Node.js) e-commerce website, offering seamless connectivity and user-friendly features. The platform provides a robust framework for online shopping. The website is designed to adapt to evolving business needs and can be efficiently extended.
@@ -140,7 +148,457 @@ To begin unit testing with Jest in your project, follow these steps:
      npm run test:backend
      ```
 
-   - **All the tests**
+   - **Both frontend and backend tests**
+
      ```bash
      npm run test
      ```
+
+   - **Integration tests**
+     ```bash
+     npm run test:integration
+     ```
+
+## 6. UI testing with Playwright
+
+To begin UI testing with Playwright in your project, follow these steps:
+
+1. **Run playwright tests**
+   ```bash
+   npm run test:playwright
+   ```
+
+## 7. Running all tests
+
+To run frontend, backend, integration and playwright tests, use the command:
+
+```bash
+npm run test:all
+```
+
+## Milestone 1 Contributions
+
+<table>
+   <thead>
+      <tr>
+         <th>Member</th>
+         <th>Feature</th>
+         <th>Client Related Files (<code>/client/src/</code>)</th>
+         <th>Server Related Files (<code>./</code>)</th>
+      </tr>
+   </thead>
+   <tbody>
+      <!-- Wei Rong -->
+      <tr>
+         <td rowspan="4"><strong>Chu Wei Rong</strong></td>
+         <td><strong>Protected Routes</strong></td>
+         <td>
+            <ul>
+               <li><code>context/auth.js</code></li>
+            </ul>
+         </td>
+         <td>
+            <ul>
+               <li><code>helpers/authHelper.js</code></li>
+               <li><code>middlewares/authMiddleware.js</code></li>
+            </ul>
+         </td>
+      </tr>
+      <tr>
+         <td><strong>Registration</strong></td>
+         <td>
+            <ul>
+               <li><code>pages/Auth/Register.js</code></li>
+            </ul>
+         </td>
+         <td rowspan="2">
+            <ul>
+               <li>
+                  <strong><code>controllers/authController.js</code></strong>
+                  <ol>
+                     <li><code>registerController</code></li>
+                     <li><code>loginController</code></li>
+                     <li><code>forgotPasswordController</code></li>
+                     <li><code>testController</code></li>
+                  </ol>
+               </li>
+            </ul>
+         </td>
+      </tr>
+      <tr>
+         <td><strong>Login</strong></td>
+         <td>
+            <ul>
+               <li><code>pages/Auth/Login.js</code></li>
+            </ul>
+         </td>
+      </tr>
+      <tr>
+         <td><strong>General</strong></td>
+         <td>
+            <ul>
+               <li><code>components/Routes/Private.js</code></li>
+               <li><code>components/UserMenu.js</code></li>
+               <li><code>pages/user/Dashboard.js</code></li>
+            </ul>
+         </td>
+         <td>
+            <ul>
+               <li><code>models/userModel.js</code></li>
+            </ul>
+         </td>
+      </tr>
+      <!-- Kenvyn -->
+      <tr>
+         <td rowspan="5"><strong>Kenvyn Kwek Shiu Chien</strong></td>
+         <td><strong>Admin Dashboard</strong></td>
+         <td>
+            <ul>
+               <li><code>components/AdminMenu.js</code></li>
+               <li><code>pages/admin/AdminDashboard.js</code></li>
+            </ul>
+         </td>
+         <td></td>
+      </tr>
+      <tr>
+         <td><strong>Admin Actions</strong></td>
+         <td>
+            <ul>
+               <li><code>components/Form/CategoryForm.js</code></li>
+               <li><code>pages/admin/CreateCategory.js</code></li>
+               <li><code>pages/admin/CreateProduct.js</code></li>
+               <li><code>pages/admin/UpdateProduct.js</code></li>
+            </ul>
+         </td>
+         <td>
+            <ul>
+               <li>
+                  <strong><code>controllers/categoryController.js</code></strong>
+                  <ol>
+                     <li><code>createCategoryController</code></li>
+                     <li><code>updateCategoryController</code></li>
+                     <li><code>deleteCategoryController</code></li>
+                  </ol>
+               </li>
+            </ul>
+         </td>
+      </tr>
+      <tr>
+         <td><strong>Admin View Orders</strong></td>
+         <td>
+            <ul>
+               <li><code>pages/admin/AdminOrders.js</code></li>
+            </ul>
+         </td>
+         <td></td>
+      </tr>
+      <tr>
+         <td><strong>Admin View Products</strong></td>
+         <td>
+            <ul>
+               <li><code>pages/admin/Products.js</code></li>
+            </ul>
+         </td>
+         <td>
+            <ul>
+               <li>
+                  <strong><code>controllers/productController.js</code></strong>
+                  <ol>
+                     <li><code>createProductController</code></li>
+                     <li><code>deleteProductController</code></li>
+                     <li><code>updateProductController</code></li>
+                  </ol>
+               </li>
+            </ul>
+         </td>
+      </tr>
+      <tr>
+         <td><strong>Admin View Users</strong></td>
+            <td>
+               <ul>
+                  <li><code>pages/admin/Users.js</code></li>
+               </ul>
+            </td>
+         <td></td>
+      </tr>
+      <!-- Brendan -->
+      <tr>
+         <td rowspan="4"><strong>Brendan Soh Ray Yang</strong></td>
+         <td><strong>Order</strong></td>
+         <td>
+            <ul>
+               <li><code>pages/user/Orders.js</code></li>
+            </ul>
+         </td>
+         <td>
+            <ul>
+               <li>
+                  <strong><code>controllers/authController.js</code></strong>
+                  <ol>
+                     <li><code>updateProfileController</code></li>
+                     <li><code>getOrdersController</code></li>
+                     <li><code>getAllOrdersController</code></li>
+                     <li><code>orderStatusController</code></li>
+                  </ol>
+               </li>
+               <li><code>models/orderModel.js</code></li>
+            </ul>
+         </td>
+      </tr>
+      <tr>
+         <td><strong>Profile</strong></td>
+         <td>
+            <ul>
+               <li><code>pages/user/Profile.js</code></li>
+            </ul>
+         </td>
+         <td></td>
+      </tr>
+      <tr>
+         <td><strong>Search</strong></td>
+         <td>
+            <ul>
+               <li><code>components/Form/SearchInput.js</code></li>
+               <li><code>context/search.js</code></li>
+               <li><code>pages/Search.js</code></li>
+            </ul>
+         </td>
+         <td></td>
+      </tr>
+      <tr>
+         <td><strong>Home</strong></td>
+         <td>
+            <ul>
+               <li><code>pages/Homepage.js</code></li>
+            </ul>
+         </td>
+         <td></td>
+      </tr>
+      <!-- Andre -->
+      <tr>
+         <td rowspan="3"><strong>Andre Chua Kai Jun</strong></td>
+         <td><strong>Product</strong></td>
+         <td>
+            <ul>
+               <li><code>pages/ProductDetails.js</code></li>
+               <li><code>pages/CategoryProduct.js</code></li>
+               <li><code>utils/ProductUtils.js</code></li>
+            </ul>
+         </td>
+         <td>
+            <ul>
+               <li>
+                  <strong><code>controllers/productController.js</code></strong>
+                  <ol>
+                     <li><code>getProductController</code></li>
+                     <li><code>getSingleProductController</code></li>
+                     <li><code>productPhotoController</code></li>
+                     <li><code>productFiltersController</code></li>
+                     <li><code>productCountController</code></li>
+                     <li><code>productListController</code></li>
+                     <li><code>searchProductController</code></li>
+                     <li><code>relatedProductController</code></li>
+                     <li><code>productCategoryController</code></li>
+                     <li><code>productCategoryCountController</code></li>
+                  </ol>
+               </li>
+               <li><code>models/productModel.js</code></li>
+            </ul>
+         </td>
+      </tr>
+      <tr>
+         <td><strong>Contact</strong></td>
+         <td>
+            <ul>
+               <li><code>pages/Contact.js</code></li>
+            </ul>
+         </td>
+         <td></td>
+      </tr>
+      <tr>
+         <td><strong>Policy</strong></td>
+         <td>
+            <ul>
+               <li><code>pages/Policy.js</code></li>
+            </ul>
+         </td>
+         <td></td>
+      </tr>
+      <!-- Kuei -->
+      <tr>
+         <td rowspan="4"><strong>Chen Kuei</strong></td>
+         <td><strong>General</strong></td>
+         <td>
+            <ul>
+               <li><code>components/Footer.js</code></li>
+               <li><code>components/Header.js</code></li>
+               <li><code>components/Layout.js</code></li>
+               <li><code>components/Spinner.js</code></li>
+               <li><code>pages/About.js</code></li>
+               <li><code>pages/Pagenotfound.js</code></li>
+            </ul>
+         </td>
+         <td>
+            <ul>
+               <li><code>config/db.js</code></li>
+            </ul>
+         </td>
+      </tr>
+      <tr>
+         <td><strong>Cart</strong></td>
+         <td>
+            <ul>
+               <li><code>context/cart.js</code></li>
+               <li><code>pages/CartPage.js</code></li>
+            </ul>
+         </td>
+         <td></td>
+      </tr>
+      <tr>
+         <td><strong>Category</strong></td>
+         <td>
+            <ul>
+               <li><code>hooks/useCategory.js</code></li>
+               <li><code>pages/Categories.js</code></li>
+            </ul>
+         </td>
+         <td>
+            <ul>
+               <li>
+                  <strong><code>controllers/categoryController.js</code></strong>
+                  <ol>
+                     <li><code>categoryController</code></li>
+                     <li><code>singleCategoryController</code></li>
+                  </ol>
+               </li>
+               <li><code>models/categoryModel.js</code></li>
+            </ul>
+         </td>
+      </tr>
+      <tr>
+         <td><strong>Payment</strong></td>
+         <td>
+         </td>
+         <td>
+            <ul>
+               <li>
+                  <strong><code>controllers/productController.js</code></strong>
+                  <ol>
+                     <li><code>braintreeTokenController</code></li>
+                     <li><code>brainTreePaymentController</code></li>
+                  </ol>
+               </li>
+            </ul>
+         </td>
+      </tr>
+   </tbody>
+</table>
+
+## Milestone 2 Contributions
+
+<table>
+   <thead>
+      <tr>
+         <th>Member</th>
+         <th>Integration testing files</th>
+         <th>UI testing files</th>
+      </tr>
+   </thead>
+   <tbody>
+      <tr>
+         <td>Chu Wei Rong</td>
+         <td>
+            <ul>
+               <li><code>./client/src/components/Routes/Private.it.test.js</code></li>
+               <li><code>./client/src/pages/Auth/Login.it.test.js</code></li>
+               <li><code>./client/src/pages/Auth/Register.it.test.js</code></li>
+               <li><code>./client/src/pages/admin/AdminOrders.it.test.js</code></li>
+               <li><code>./client/src/pages/admin/Users.it.test.js</code></li>
+               <li><code>./client/src/pages/user/Dashboard.it.test.js</code></li>
+            </ul>
+         </td>
+         <td>
+            <ul>
+               <li><code>./client/src/pages/Auth/Login.spec.js</code></li>
+               <li><code>./client/src/pages/Auth/Register.spec.js</code></li>
+               <li><code>./client/src/pages/user/Dashboard.spec.js</code></li>
+            </ul>
+         </td>
+      </tr>
+      <tr>
+         <td>Kenvyn Kwek Shiu Chien</td>
+         <td>
+            <ul>
+               <li><code>./client/src/pages/admin/CreateCategory.it.test.js</code></li>
+               <li><code>./client/src/pages/admin/CreateProduct.it.test.js</code></li>
+               <li><code>./client/src/pages/admin/UpdateProduct.it.test.js</code></li>
+               <li><code>./client/src/pages/admin/Products.it.test.js</code></li>
+            </ul>
+         </td>
+         <td>
+            <ul>
+               <li><code>./client/src/pages/admin/CreateCategory.spec.js</code></li>
+               <li><code>./client/src/pages/admin/CreateProduct.spec.js</code></li>
+               <li><code>./client/src/pages/admin/UpdateProduct.spec.js</code></li>
+               <li><code>./client/src/pages/admin/AdminOrders.spec.js</code></li>
+            </ul>
+         </td>
+      </tr>
+      <tr>
+         <td>Brendan Soh Ray Yang</td>
+         <td>
+            <ul>
+               <li><code>./controllers/authController.it.test.js</code></li>
+               <li><code>./client/src/components/Form/SearchInput.it.test.js</code></li>
+               <li><code>./client/src/pages/user/Profile.it.test.js</code></li>
+               <li><code>./client/src/pages/user/Orders.it.test.js</code></li>
+               <li><code>./client/src/pages/Search.it.test.js</code></li>
+               <li><code>./client/src/pages/HomePage.it.test.js</code></li>
+            </ul>
+         </td>
+         <td>
+            <ul>
+               <li><code>./client/src/pages/Search.spec.js</code></li>
+               <li><code>./client/src/pages/HomePage.spec.js</code></li>
+               <li><code>./client/src/pages/user/Order.spec.js</code></li>
+               <li><code>./client/src/pages/user/Profile.spec.js</code></li>
+            </ul>
+         </td>
+      </tr>
+      <tr>
+         <td>Andre Chua Kai Jun</td>
+         <td>
+            <ul>
+               <li><code>./client/src/pages/CategoryProduct.it.test.js</code></li>
+               <li><code>./client/src/pages/ProductDetails.it.test.js</code></li>
+               <li><code>./controllers/productController.it.test.js</code></li>
+            </ul>
+         </td>
+         <td>
+            <ul>
+               <li><code>./client/src/pages/CategoryProduct.spec.js</code></li>
+               <li><code>./client/src/pages/admin/Users.spec.js</code></li>
+               <li><code>./client/src/pages/Contact.spec.js</code></li>
+               <li><code>./client/src/pages/Policy.spec.js</code></li>
+               <li><code>./client/src/pages/ProductDetails.spec.js</code></li>
+            </ul>
+         </td>
+      </tr>
+      <tr>
+         <td>Chen Kuei</td>
+         <td>
+            <ul>
+               <li><code>./client/src/pages/Categories.it.test.js</code></li>
+               <li><code>./client/src/pages/CartPage.it.test.js</code></li>
+            </ul>
+         </td>
+         <td>
+            <ul>
+               <li><code>./client/src/pages/admin/Products.spec.js</code></li>
+               <li><code>./client/src/pages/Categories.spec.js</code></li>
+               <li><code>./client/src/pages/CartPage.spec.js</code></li>
+            </ul>
+         </td>
+      </tr>
+   </tbody>
+</table>

@@ -71,6 +71,7 @@ const Register = () => {
             <input
               type="password"
               value={password}
+              maxLength={72}
               onChange={(e) => setPassword(e.target.value)}
               className="form-control"
               id="exampleInputPassword1"
@@ -102,7 +103,7 @@ const Register = () => {
           </div>
           <div className="mb-3">
             <input
-              type="Date"
+              type="date"
               value={DOB}
               onChange={(e) => setDOB(e.target.value)}
               className="form-control"

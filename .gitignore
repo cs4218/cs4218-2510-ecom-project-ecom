@@ -3,3 +3,18 @@ node_modules
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+.env
+sonar-project.properties
+.scannerwork/
+coverage/
+
+# Performance testing results
+performance-testing/scenarios/*/results/
+performance-testing/scenarios/*/reports/
+*.hprof
+*.log
+*.jtl
+
+performance-testing/reports/
+performance-testing/results/
+/performance-testing/results

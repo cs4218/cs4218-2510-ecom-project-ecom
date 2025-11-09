@@ -1,11 +1,9 @@
+import React from "react";
 import { useState, useContext, createContext } from "react";
 
 const SearchContext = createContext();
-const SearchProvider = ({ children }) => {
-  const [auth, setAuth] = useState({
-    keyword: "",
-    results: [],
-  });
+const SearchProvider = ({ children, initialValue = { keyword: "", results: [] } }) => {
+  const [auth, setAuth] = useState(initialValue);
 
   return (
     <SearchContext.Provider value={[auth, setAuth]}>

@@ -3,23 +3,70 @@ import Layout from "../components/Layout";
 import { useParams, useNavigate } from "react-router-dom";
 import "../styles/CategoryProductStyles.css";
 import axios from "axios";
+import { useCart } from "../context/cart";
+import toast from "react-hot-toast";
+
 const CategoryProduct = () => {
   const params = useParams();
   const navigate = useNavigate();
   const [products, setProducts] = useState([]);
-  const [category, setCategory] = useState([]);
+  const [category, setCategory] = useState({});
+  const [page, setPage] = useState(1);
+  const [cart, setCart] = useCart();
+  const [total, setTotal] = useState(0);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    if (params?.slug) getPrductsByCat();
+    if (params?.slug) {
+      setProducts([]);
+      setPage(1);
+      getTotal();
+      loadInitialProducts();
+    }
   }, [params?.slug]);
-  const getPrductsByCat = async () => {
+
+  useEffect(() => {
+    if (page > 1 && params?.slug) {
+      getPrductsByCat();
+    }
+  }, [page]);
+
+  const loadInitialProducts = async () => {
     try {
+      setLoading(true);
       const { data } = await axios.get(
-        `/api/v1/product/product-category/${params.slug}`
+        `/api/v1/product/product-category/${params.slug}/1`
       );
       setProducts(data?.products);
       setCategory(data?.category);
+      setLoading(false);
     } catch (error) {
+      setLoading(false);
+      console.log(error);
+    }
+  };
+
+   //getTotal Count
+   const getTotal = async () => {
+    try {
+      const { data } = await axios.get(`/api/v1/product/product-category-count/${params.slug}`);
+      setTotal(data?.total);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const getPrductsByCat = async () => {
+    try {
+      setLoading(true);
+      const { data } = await axios.get(
+        `/api/v1/product/product-category/${params.slug}/${page}`
+      );
+      setProducts([...products, ...data?.products]);
+      setCategory(data?.category);
+      setLoading(false);
+    } catch (error) {
+      setLoading(false);
       console.log(error);
     }
   };
@@ -27,13 +74,14 @@ const CategoryProduct = () => {
   return (
     <Layout>
       <div className="container mt-3 category">
-        <h4 className="text-center">Category - {category?.name}</h4>
-        <h6 className="text-center">{products?.length} result found </h6>
+        <h4 className="text-center" data-testid="category-title">Category - {category?.name}</h4>
+        <h6 className="text-center" data-testid="product-count">{total} result found </h6>
         <div className="row">
           <div className="col-md-9 offset-1">
-            <div className="d-flex flex-wrap">
+            {products && products.length > 0 ? (
+            <div className="d-flex flex-wrap" data-testid="products-container">
               {products?.map((p) => (
-                <div className="card m-2" key={p._id}>
+                <div className="card m-2" key={p._id} data-testid={`product-card-${p.slug}`}>
                   <img
                     src={`/api/v1/product/product-photo/${p._id}`}
                     className="card-img-top"
@@ -55,12 +103,14 @@ const CategoryProduct = () => {
                     <div className="card-name-price">
                       <button
                         className="btn btn-info ms-1"
+                        data-testid={`more-details-${p.slug}`}
                         onClick={() => navigate(`/product/${p.slug}`)}
                       >
                         More Details
                       </button>
-                      {/* <button
+                      { <button
                     className="btn btn-dark ms-1"
+                    data-testid={`add-to-cart-${p.slug}`}
                     onClick={() => {
                       setCart([...cart, p]);
                       localStorage.setItem(
@@ -71,16 +121,22 @@ const CategoryProduct = () => {
                     }}
                   >
                     ADD TO CART
-                  </button> */}
+                  </button> }
                     </div>
                   </div>
                 </div>
               ))}
             </div>
-            {/* <div className="m-2 p-3">
+            ) : (
+              <div className="col-12 text-center mt-5">
+                <p data-testid="no-products">No products available in this category.</p>
+              </div>
+            )}
+            { <div className="m-2 p-3">
             {products && products.length < total && (
               <button
                 className="btn btn-warning"
+                data-testid="load-more-button"
                 onClick={(e) => {
                   e.preventDefault();
                   setPage(page + 1);
@@ -89,7 +145,7 @@ const CategoryProduct = () => {
                 {loading ? "Loading ..." : "Loadmore"}
               </button>
             )}
-          </div> */}
+          </div> }
           </div>
         </div>
       </div>

@@ -7,6 +7,7 @@ import {
   getProductController,
   getSingleProductController,
   productCategoryController,
+  productCategoryCountController,
   productCountController,
   productFiltersController,
   productListController,
@@ -47,13 +48,16 @@ router.get("/get-product/:slug", getSingleProductController);
 router.get("/product-photo/:pid", productPhotoController);
 
 //delete rproduct
-router.delete("/delete-product/:pid", deleteProductController);
+router.delete("/delete-product/:pid", requireSignIn, isAdmin, deleteProductController);
 
 //filter product
 router.post("/product-filters", productFiltersController);
 
 //product count
 router.get("/product-count", productCountController);
+
+//category product count
+router.get("/product-category-count/:slug", productCategoryCountController);
 
 //product per page
 router.get("/product-list/:page", productListController);
@@ -65,7 +69,7 @@ router.get("/search/:keyword", searchProductController);
 router.get("/related-product/:pid/:cid", realtedProductController);
 
 //category wise product
-router.get("/product-category/:slug", productCategoryController);
+router.get("/product-category/:slug/:page", productCategoryController);
 
 //payments routes
 //token

@@ -18,7 +18,131 @@ Virtual Vault is a full-stack MERN (MongoDB, Express.js, React.js, Node.js) e-co
 - **Code Analysis and Coverage**: Utilize SonarQube for static code analysis and coverage reports to maintain code quality and identify potential issues.
 - **Load Testing**: Leverage JMeter for load testing to assess the performance and scalability of the ecommerce platform under various traffic conditions.
 
-## 4. Setting Up The Project
+## 4. Members Scope
+### Milestone 1
+- **Baig Taemur:**
+  Added unit testing (with the help of GenAI) and fixed bugs. Files worked on: AdminMenu.js, AdminDashboard.js, CategoryForm.js, CreateCategory.js, CreateProduct.js, UpdateProduct.js, categoryController.js (within it: createCategoryController, updateCategoryController, deleteCategoryController, categoryController and singleCategoryController), useCategory.js, Categories.js and categoryModel.js.
+- **Daphne Shaine Wilhelmina:**
+  Adding test code for unit testing (with the help of GenAI), improving relevant code quality, and fixing relevant code for Admin View Orders, Admin View Products (Client + Server), Cart, and Payment features:
+  - pages/admin/AdminViewOrders.test.js for pages/admin/AdminOrders.js
+  - pages/admin/Products.test.js for pages/admin/Products.js 
+  - controllers/AdminViewProducts.test.js for controllers/productController.js: createProductController, deleteProductController, updateProductController
+  - context/cart.test.js for context/cart.js
+  - pages/CartPage.test.js for pages/CartPage.js
+  - controllers/Payment.test.js for controllers/productController.js: braintreeTokenController, brainTreePaymentController
+- **Foo Lin Xuan:**
+  Write unit tests and fix relevant bugs for Protected Routes, Registration, Login, Admin View Users, Contact, Policy and General features.
+  - helpers/authHelper.test.js for helpers/authHelper.js
+  - middlewares/authMiddleware.test.js for middlewares/authMiddleware.js
+  - pages/Auth/Register.test.js for pages/Auth/Register.js
+  - pages/Auth/Login.test.js for pages/Auth/Login.js
+  - controllers/authController.test.js for controllers/authController.js
+    - registerController, loginController, forgotPasswordController and testController
+  - pages/admin/Users.test.js for pages/admin/Users.js
+  - pages/Contact.test.js for pages/Contact.js
+  - pages/Policy.test.js for pages/Policy.js
+  - components/Footer.test.js for components/Footer.js
+  - components/Header.test.js for components/Header.js
+  - components/Layout.test.js for components/Layout.js
+  - components/Spinner.test.js for components/Spinner.js
+  - pages/About.test.js for pages/About.js
+  - pages/Pagenotfound.test.js for pages/Pagenotfound.js
+  - config/db.test.js for config/db.js
+- **Law Rui Xi:**
+  Added unit tests and fixed bugs and typos for General features (including the Private Route, UserMenu, Dashboard and User Model), as well as the Order features and the Profile features. Also, added integration tests and UI tests relating to admin viewing/updating orders, and user viewing order status. Specifically, added, modified or tested the following parts:
+  - General features:
+    - `components/Routes/Private.js`, `components/Routes/Private.test.js`
+    - `components/userMenu.js`, `components/userMenu.test.js`
+    - `pages/user/Dashboard.js`, `pages/user/Dashboard.test.js`
+    - `models/userModel.js`, `models/userModel.test.js`
+  - Order features:
+    - `pages/user/Order.js`, `pages/user/Order.test.js`
+    - `controllers/authController.js`, `controllers/authController.test.js`
+      - `updateProfileController`
+      - `getOrdersController`
+      - `getAllOrdersController`
+      - `orderStatusController`
+  - Profile features:
+    - `pages/user/Profile.js`, `pages/user/Profile.test.js`
+  - Integration Tests:
+    - `__tests__/integration/backend/admin_update_order.test.js`
+    - `__tests__/integration/backend/order_creation.test.js`
+  - UI Tests:
+    - `__tests__/ui/admin_manage_order_successful.spec.js`
+    - `__tests__/ui/profile_update_successful.spec.js`
+- **Zhao Evan:**
+  I wrote unit tests and fixed issues for - Product Feature (ProductDetails.js, CategoryProduct.js, productModel.js, productController.js [getProduct, getSingleProduct, productPhoto, productFilters, productCount, productList, searchProduct, realtedProduct, productCategory]), and Search Feature (SearchInput.js, search.js, Search.js), Home Feature (HomePage.js).
+
+### Milestone 2
+- 
+- **Daphne Shaine Wilhelmina:**
+
+  Added integration tests (with the help of GenAI) for cart management and checkout (payment) feature:
+  - `__tests__/integration/frontend/cartManagement.test.js`
+  - `__tests__/integration/backend/payment.test.js`
+
+  Found and fixed 2 major bugs during integration testing:
+  1. The interaction of authentication and cart context is not logically persistent after login/logout.
+     The fixes implemented in the files, which are shown below:
+     - `components/Header.js`
+     - `context/cart.js`
+     - `pages/CartPage.js`
+     - `pages/CategoryProduct.js`
+     - `pages/HomePage.js`
+  2. Cart and order pages quantity (total) discrepancy when having duplicate products during checkout.
+     The fixes implemented in the files, which are shown below:
+     - `context/cart.js`
+     - `pages/CartPage.js`
+     - `pages/user/Orders.js`
+     - `controllers/orderV2Controller.js`
+     - `controllers/productController.js` (brainTreePaymentController)
+     - `models/orderV2Model.js`
+     - `routes/productRoutes.js`
+     - `routes/orderV2Routes.js`
+     
+     Notes:
+     - To see the fix when running the website, please add the flags below in your `client/.env` before `npm run dev` :
+
+       ```
+       REACT_APP_ORDERS_API_VERSION=v2
+       REACT_APP_PAYMENT_API_VERSION=v2
+       ```
+       
+     - The order entry will be inserted into orders_v2 (MongoDB).
+     - The end-to-end flow will still be the same:
+
+       Login -> Add the same product more than once to the cart -> Go to Cart Page -> Do payment successfully -> Navigate to Orders (User) page
+     
+  Added UI test for cart management and checkout feature:
+  - `__tests__/ui/cart_context_persistent.spec.js`
+  - `__tests__/ui/order_successful_history_with_duplicate_products_merged.spec.js`
+  - `__tests__/ui/order_successful_with_address_updated.spec.js`
+  - `__tests__/ui/order_successful.spec.js`
+  - `__tests__/ui/order_unsuccessful_with_empty_card_details.spec.js`
+  - `__tests__/ui/order_unsuccessful_with_incorrect_card_details.spec.js`
+  - `__tests__/ui/order_unsuccessful_without_login.spec.js`
+    
+- **Foo Lin Xuan:**
+  Write integration, UI tests and fix relevant bugs for Registration, Login, Protected Routes, Admin View Users and Page Layout features.
+  | Feature | Integration Test File | UI Tests File |
+  | - | - | - |
+  | Registration | `registration.test.js` | `registration.spec.js` |
+  | Login | `login.test.js` | `login.spec.js` |
+  | Protected Routes | `protectedRoutes.test.js` | `protectedRoutes.spec.js` |
+  | Admin View Users | - | `adminViewUsers.spec.js` |
+  | Page Layout | - | `pageLayout.spec.js` |
+
+  All integration and UI test files are in `__tests__/integration` and `__tests__/ui` directories respectively.
+-
+- **Zhao Evan:**
+  I wrote integration tests and fixed issues for - Product Feature (see __tests__/integration/ productModel.integration.test, productController.integration.test.js, productRoutes.integration.test.js), Search Feature (see client/__tests__/ context-search.integration.test.js, SearchInput.integration.test.js, page-search.integration.test.js), Home Feature (see client/__tests__/HomePage.integration.test.js).
+  I also wrote UI tests for Home Page Browsing, Category Page Browsing Product Details Browsing, Search Browsing.
+
+## 5. GitHub Workflow URL
+
+[GitHub Workflow](https://github.com/cs4218/cs4218-2510-ecom-project-team004/actions/runs/18684659500/job/53273971787)
+
+## 6. Setting Up The Project
 
 ### 1. Installing Node.js
 
@@ -104,7 +228,7 @@ To download and use the MERN (MongoDB, Express.js, React.js, Node.js) app from G
    - Use `npm run dev` to run the app from root directory, which starts the development server.
    - Navigate to `http://localhost:3000` to access the application.
 
-## 5. Unit Testing with Jest
+## 7. Unit Testing with Jest
 
 Unit testing is a crucial aspect of software development aimed at verifying the functionality of individual units or components of a software application. It involves isolating these units and subjecting them to various test scenarios to ensure their correctness.  
 Jest is a popular JavaScript testing framework widely used for unit testing. It offers a simple and efficient way to write and execute tests in JavaScript projects.

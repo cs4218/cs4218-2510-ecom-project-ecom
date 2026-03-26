@@ -15,31 +15,41 @@ const Register = () => {
   const navigate = useNavigate();
 
   // form function
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    try {
-      const res = await axios.post("/api/v1/auth/register", {
-        name,
-        email,
-        password,
-        phone,
-        address,
-        DOB,
-        answer,
-      });
-      if (res && res.data.success) {
-        toast.success("Register Successfully, please login");
-        navigate("/login");
-      } else {
-        toast.error(res.data.message);
-      }
-    } catch (error) {
-      console.log(error);
-      toast.error("Something went wrong");
-    }
-  };
+    const handleSubmit = async (e) => {
+        e.preventDefault();
 
-  return (
+        try {
+            const res = await axios.post("/api/v1/auth/register", {
+                name: name.trim(),
+                email: email.trim(),
+                password: password.trim(),
+                phone: phone.trim(),
+                address: address.trim(),
+                DOB: DOB.trim(),
+                answer: answer.trim(),
+            });
+
+            if (res?.data?.success) {
+                toast.success("Registered Successfully, please login", {
+                    duration: 5000,
+                    style: { background: "green", color: "white" },
+                });
+                navigate("/login");
+            } else {
+                toast.error(res.data.message || "Registration failed");
+            }
+        } catch (error) {
+            console.error(error);
+            if (error.response?.data?.message) {
+                toast.error(error.response.data.message);
+            } else {
+                toast.error("Something went wrong");
+            }
+        }
+    };
+
+
+    return (
     <Layout title="Register - Ecommerce App">
       <div className="form-container" style={{ minHeight: "90vh" }}>
         <form onSubmit={handleSubmit}>
@@ -102,7 +112,7 @@ const Register = () => {
           </div>
           <div className="mb-3">
             <input
-              type="Date"
+              type="date" //uppercase D before. Technically wrong
               value={DOB}
               onChange={(e) => setDOB(e.target.value)}
               className="form-control"
@@ -118,7 +128,7 @@ const Register = () => {
               onChange={(e) => setAnswer(e.target.value)}
               className="form-control"
               id="exampleInputanswer1"
-              placeholder="What is Your Favorite sports"
+              placeholder="What is Your favorite sport" // also not 100% correct. Favorite has to be lower case and sport should not be plural.
               required
             />
           </div>
